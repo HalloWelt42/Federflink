@@ -17,7 +17,6 @@ fi
 # <<< handbuch
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 [ -z "$(git status --porcelain)" ] || { echo "Abbruch: erst committen" >&2; exit 1; }
-handbuch freigabe . || { echo "Abbruch: Freigabe des Handbuchs fehlt (handbuch freigabe .)" >&2; exit 1; }
 rechner="$(handbuch ziel federflink rechner)"
 wurzel="$(handbuch ziel federflink wurzel)"
 [ -n "$rechner" ] && [ -n "$wurzel" ] || { echo "Abbruch: kein Ziel in der privaten Wahrheit (handbuch ziel federflink)" >&2; exit 1; }

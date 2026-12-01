@@ -10,7 +10,7 @@ sicherung:
 schluessel_orte:
   - "keine: Federflink braucht keinen Schlüssel und ist nur im Docker-Netz `verbund` erreichbar"
 einrichten: einrichten.sh
-stand: b450147
+stand: f16765f
 ---
 
 # Federflink
