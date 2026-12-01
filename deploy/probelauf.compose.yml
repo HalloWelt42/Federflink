@@ -1,0 +1,10 @@
+# Probelauf des Handbuchs: eigenes Netz, Daten im Probeordner, Port nur an 127.0.0.1
+services:
+  federflink:
+    build: ..
+    environment:
+      FEDERFLINK_LLM_URL: ""
+    volumes:
+      - ${FEDERFLINK_DATEN}:/daten
+    ports:
+      - "127.0.0.1:${PROBE_PORT}:8500"

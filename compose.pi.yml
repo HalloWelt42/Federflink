@@ -1,0 +1,21 @@
+# Federflink auf dem Pi (KINO-151): ohne veröffentlichten Port; andere Apps erreichen es im Docker-Netz "verbund"
+# unter http://federflink:8500 (der Kinosaal reicht die Vorschläge an seine Seite weiter). Daten unter FEDERFLINK_DATEN.
+services:
+  federflink:
+    build: .
+    image: federflink:latest
+    container_name: federflink
+    restart: unless-stopped
+    environment:
+      # ohne Sprachmodell: nur die schnellen Verfahren (Häufigkeitsliste, gelernte Wortfolgen)
+      FEDERFLINK_LLM_URL: ""
+    volumes:
+      - ${FEDERFLINK_DATEN:-/mnt/data/federflink}:/daten
+    networks:
+      - verbund
+
+networks:
+  # gemeinsames Netz mit dem Kinosaal: jedes Projekt legt es bei Bedarf selbst an und teilt es, keines hängt vom
+  # anderen ab (am Mac geprüft: zweites Projekt tritt bei, Abbauen des einen lässt es dem anderen)
+  verbund:
+    name: verbund
